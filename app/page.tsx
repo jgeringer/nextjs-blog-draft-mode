@@ -77,8 +77,9 @@ function HeroPost({
 }
 
 export default async function Page() {
-  const { isEnabled } = draftMode();
+  const { isEnabled } = await draftMode();
   const allPosts = await getAllPosts(isEnabled);
+  console.log('all posts:', allPosts);
   const heroPost = allPosts[0];
   const morePosts = allPosts.slice(1);
 
